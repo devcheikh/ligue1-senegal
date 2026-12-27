@@ -1,0 +1,37 @@
+saison,journee,date,domicile,exterieur,buts_dom,buts_ext,source
+FICTIF,1,2026-01-03,Les Baobabs (fictif),Koras SC (fictif),2,0,données inventées
+FICTIF,1,2026-01-03,Pirogue FC (fictif),Étoile du Sel (fictif),2,2,données inventées
+FICTIF,1,2026-01-03,Harmattan (fictif),Dunes United (fictif),0,0,données inventées
+FICTIF,1,2026-01-03,AS Mangrove (fictif),Pélicans (fictif),0,0,données inventées
+FICTIF,2,2026-01-10,Étoile du Sel (fictif),Les Baobabs (fictif),0,1,données inventées
+FICTIF,2,2026-01-10,Dunes United (fictif),Koras SC (fictif),1,0,données inventées
+FICTIF,2,2026-01-10,Pélicans (fictif),Pirogue FC (fictif),0,1,données inventées
+FICTIF,2,2026-01-10,AS Mangrove (fictif),Harmattan (fictif),2,0,données inventées
+FICTIF,3,2026-01-17,Les Baobabs (fictif),Dunes United (fictif),1,0,données inventées
+FICTIF,3,2026-01-17,Étoile du Sel (fictif),Pélicans (fictif),2,0,données inventées
+FICTIF,3,2026-01-17,Koras SC (fictif),AS Mangrove (fictif),0,0,données inventées
+FICTIF,3,2026-01-17,Pirogue FC (fictif),Harmattan (fictif),0,1,données inventées
+FICTIF,4,2026-01-24,Pélicans (fictif),Les Baobabs (fictif),2,0,données inventées
+FICTIF,4,2026-01-24,AS Mangrove (fictif),Dunes United (fictif),1,0,données inventées
+FICTIF,4,2026-01-24,Harmattan (fictif),Étoile du Sel (fictif),1,0,données inventées
+FICTIF,4,2026-01-24,Pirogue FC (fictif),Koras SC (fictif),2,0,données inventées
+FICTIF,5,2026-01-31,Les Baobabs (fictif),AS Mangrove (fictif),0,1,données inventées
+FICTIF,5,2026-01-31,Pélicans (fictif),Harmattan (fictif),1,1,données inventées
+FICTIF,5,2026-01-31,Dunes United (fictif),Pirogue FC (fictif),1,0,données inventées
+FICTIF,5,2026-01-31,Étoile du Sel (fictif),Koras SC (fictif),1,0,données inventées
+FICTIF,6,2026-02-07,Harmattan (fictif),Les Baobabs (fictif),0,1,données inventées
+FICTIF,6,2026-02-07,Pirogue FC (fictif),AS Mangrove (fictif),0,1,données inventées
+FICTIF,6,2026-02-07,Koras SC (fictif),Pélicans (fictif),0,1,données inventées
+FICTIF,6,2026-02-07,Étoile du Sel (fictif),Dunes United (fictif),1,1,données inventées
+FICTIF,7,2026-02-14,Les Baobabs (fictif),Pirogue FC (fictif),2,0,données inventées
+FICTIF,7,2026-02-14,Harmattan (fictif),Koras SC (fictif),3,1,données inventées
+FICTIF,7,2026-02-14,AS Mangrove (fictif),Étoile du Sel (fictif),3,0,données inventées
+FICTIF,7,2026-02-14,Pélicans (fictif),Dunes United (fictif),1,0,données inventées
+FICTIF,8,2026-02-21,Koras SC (fictif),Les Baobabs (fictif),1,2,données inventées
+FICTIF,8,2026-02-21,Étoile du Sel (fictif),Pirogue FC (fictif),1,0,données inventées
+FICTIF,8,2026-02-21,Dunes United (fictif),Harmattan (fictif),1,1,données inventées
+FICTIF,8,2026-02-21,Pélicans (fictif),AS Mangrove (fictif),3,0,données inventées
+FICTIF,9,2026-02-28,Les Baobabs (fictif),Étoile du Sel (fictif),3,0,données inventées
+FICTIF,9,2026-02-28,Koras SC (fictif),Dunes United (fictif),0,0,données inventées
+FICTIF,9,2026-02-28,Pirogue FC (fictif),Pélicans (fictif),2,0,données inventées
+FICTIF,9,2026-02-28,Harmattan (fictif),AS Mangrove (fictif),2,0,données inventées

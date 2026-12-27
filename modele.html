@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ligue 1 sénégalaise</title>
+<meta name="claude:search" content="Tableau de bord d'un championnat de football : classement, course au titre journée par journée, fiche par équipe, points à domicile et à l'extérieur, chances de titre et de relégation simulées. On choisit une équipe pour la suivre sur toute la page. Bandeau vert pelouse, courbe jaune.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1511);--ink:light-dark(#13211a,#eaf2ec);--mute:light-dark(#53645b,#a3b5aa);
+--rule:light-dark(#dbe4de,#26352d);--field:light-dark(#0a5a38,#073f28);--pick:light-dark(#fff0b3,#3b3510);
+--win:light-dark(#0a7a48,#2fa56d);--draw:light-dark(#6d7a73,#66756d);--loss:light-dark(#c2332d,#d0504a);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(28px,4vw,52px) max(16px,calc((100vw - 1180px)/2))}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(27px,3.4vw,36px)}h3{font-size:22px}
+p{margin:8px 0 0;max-width:68ch}.mute{color:var(--mute)}
+header{background:var(--field);color:#fff}header p{color:#d8ebe0}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin:22px 0 8px}
+label{font-weight:600}select{display:block;margin-top:4px;min-height:44px;font:600 16px Barlow,"Segoe UI",sans-serif;padding:0 12px;border:0;border-radius:6px;background:#fff;color:#13211a}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+svg{display:block;width:100%;height:auto;font:500 13px Barlow,"Segoe UI",sans-serif}
+.hit{cursor:pointer}
+.scroll{overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:0 8px;height:46px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{color:var(--mute);font-weight:500;font-size:14px;height:34px}
+.name{text-align:left}tr.on td{background:var(--pick)}tr.cut td{border-bottom:2px dashed var(--loss)}
+td button{all:unset;cursor:pointer;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+td button:focus-visible{outline:3px solid var(--win)}
+.pts{font-weight:600;font-size:18px}
+.f{display:inline-block;width:23px;height:23px;line-height:23px;margin-left:3px;border-radius:4px;color:#fff;text-align:center;font-size:13px;font-weight:600}
+.V{background:var(--win)}.N{background:var(--draw)}.D{background:var(--loss)}
+.team{background:var(--sun);color:#13211a}.team .mute{color:#4b4314}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 28px;margin-top:20px}
+.big{font-size:44px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px 56px;margin-top:22px}
+.row{display:grid;grid-template-columns:138px 1fr 58px;gap:10px;align-items:center;min-height:34px}
+.row b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.row i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--win);min-width:2px}.row i.r{background:var(--loss)}
+.split{display:flex;gap:2px;margin-top:20px}.split div{padding:12px;color:#fff;font-weight:500;line-height:1.25}.split .big{display:block;font-size:36px}
+footer{border-top:1px solid var(--rule);font-size:15px;color:var(--mute)}footer a{color:inherit}
+@media(max-width:600px){table{font-size:14px}th,td{padding:0 6px}.scroll .name{position:sticky;left:0;background:var(--bg)}tr.on .name{background:var(--pick)}.split div{padding:10px 8px;font-size:14px}.row{grid-template-columns:122px 1fr 54px}}
+</style></head><body>
+<header>
+<h1 id="titre"></h1><p id="chapo"></p>
+<div class="bar"><h3>Rang après chaque journée</h3><label for="equipe">Équipe suivie<select id="equipe"></select></label></div>
+<svg id="course" role="img" aria-label="Rang de chaque équipe après chaque journée"></svg>
+</header>
+<section><h2>Classement</h2><p class="mute" id="regle"></p>
+<div class="scroll"><table><thead><tr><th>#</th><th class="name">Équipe</th><th>Pts</th><th>J</th><th>G</th><th>N</th><th>P</th><th>BP</th><th>BC</th><th>Diff</th><th>5 derniers</th></tr></thead><tbody id="table"></tbody></table></div></section>
+<section class="team" id="fiche" aria-live="polite"></section>
+<section><h2>Comment la saison pourrait finir</h2>
+<p class="mute">10 000 simulations des matchs restants, à partir des seuls scores. Ce sont des estimations : blessures, transferts et pénalités n'y sont pas.</p>
+<div class="two"><div><h3>Chances de titre</h3><div id="t1"></div></div><div><h3>Risque de relégation</h3><div id="t2"></div></div></div></section>
+<section><h2>Domicile ou extérieur ?</h2><p class="mute" id="de"></p><div class="split" id="split"></div></section>
+<footer><p>Sources des résultats : <a href="https://rsssf.org/tabless/sene2027.html">RSSSF (Karel Stokkermans)</a> et <a href="https://www.futbol24.com/national/senegal/ligue-1/results">Futbol24</a>. Classement, simulations et moyennes : calculs personnels.</p><div id="notes"></div></footer>
+<script>
+{
+const D=/*DONNEES*/null,E=D.equipes,$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const nb=(v,d=0)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pl=(n,m)=>`${n} ${m}${n>1?'s':''}`,ord=n=>n===1?'1er':n+'e',moy=([p,j])=>j?p/j:0;
+const pc=v=>v>0&&v<1?'< 1 %':v>99&&v<100?'> 99 %':nb(v)+' %';
+const J=D.journees,last=J[J.length-1],gap=E[0].pts-E[1].pts;
+let sel=0;
+$('titre').textContent=gap?`${E[0].nom} mène avec ${pl(gap,'point')} d'avance`:`${E[0].nom} devance ${E[1].nom} à égalité de points`;
+$('chapo').textContent=`Ligue 1 sénégalaise ${D.saison}, après la ${ord(last)} journée. ${D.matchs} matchs joués au ${D.date}, ${nb(D.buts/D.matchs,2)} buts par match.`;
+$('regle').textContent=`À égalité de points : différence de buts, puis buts marqués. Sous la ligne rouge, les ${D.relegues} places de relégation. Touchez une équipe pour la suivre.`;
+$('equipe').innerHTML=E.map((e,i)=>`<option value="${i}">${esc(e.nom)}</option>`).join('');
+const barres=(cle,cls)=>[...E].sort((a,b)=>b[cle]-a[cle]).filter(e=>e[cle]>=1).map(e=>`<div class="row"><span>${esc(e.nom)}</span><i class="${cls}" style="width:${e[cle]}%"></i><b>${pc(e[cle])}</b></div>`).join('')+'<p class="mute">Les autres équipes sont sous 1 %.</p>';
+$('t1').innerHTML=barres('titre','');$('t2').innerHTML=barres('releg','r');
+const md=(3*D.dom+D.nul)/D.matchs,me=(3*D.ext+D.nul)/D.matchs;
+$('de').textContent=`Une équipe prend en moyenne ${nb(md,2)} point par match chez elle et ${nb(me,2)} en déplacement.`;
+$('split').innerHTML=[['V',D.dom,'victoires à domicile'],['N',D.nul,'matchs nuls'],['D',D.ext,"victoires à l'extérieur"]].map(([c,n,t])=>`<div class="${c}" style="flex:${n}"><span class="big">${n}</span>${t}</div>`).join('');
+$('notes').innerHTML=D.notes.map(n=>`<p>À vérifier : ${esc(n)}</p>`).join('');
+function course(){
+ const s=$('course'),W=s.clientWidth;if(!W)return;
+ const H=E.length*25+34,R=136,L=30,x=i=>L+(J.length>1?i/(J.length-1):0)*(W-L-R),y=r=>14+(r-1)*25;
+ const pts=e=>e.rangs.map((r,i)=>`${x(i)},${y(r)}`).join(' ');
+ const ordre=E.map((_,i)=>i).filter(i=>i!==sel).concat(sel);
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ s.innerHTML=J.map((j,i)=>W<560&&i%2&&i!==J.length-1||W<560&&i===J.length-2?'':`<text x="${x(i)}" y="${H-4}" fill="#d8ebe0" text-anchor="middle">J${j}</text>`).join('')
+ +[1,E.length].map(r=>`<text x="0" y="${y(r)+4}" fill="#d8ebe0">${ord(r)}</text>`).join('')
+ +ordre.map(i=>{const e=E[i],on=i===sel,c=on?'#ffd23f':'#fff';
+ return `<g class="hit" data-i="${i}"><title>${esc(e.nom)} : ${ord(i+1)}</title><polyline points="${pts(e)}" fill="none" stroke="${c}" stroke-opacity="${on?1:.26}" stroke-width="${on?4:2}" stroke-linejoin="round" stroke-linecap="round"/>`
+ +(on?e.rangs.map((r,k)=>`<circle cx="${x(k)}" cy="${y(r)}" r="10" fill="#ffd23f"/><text x="${x(k)}" y="${y(r)+4.5}" text-anchor="middle" fill="#13211a" font-weight="600">${r}</text>`).join(''):`<circle cx="${x(J.length-1)}" cy="${y(i+1)}" r="4" fill="#fff"/>`)
+ +`<text x="${W-R+16}" y="${y(i+1)+4.5}" fill="${c}" font-weight="${on?600:500}">${esc(e.nom)}</text><polyline points="${pts(e)}" fill="none" stroke="transparent" stroke-width="14"/><rect x="${W-R+12}" y="${y(i+1)-12}" width="${R-12}" height="25" fill="transparent"/></g>`}).join('');
+}
+function rendre(){
+ const e=E[sel];$('equipe').value=sel;
+ $('table').innerHTML=E.map((t,i)=>`<tr class="${i===sel?'on':''} ${i===E.length-D.relegues-1?'cut':''}"><td>${i+1}</td><td class="name"><button data-i="${i}" aria-pressed="${i===sel}">${esc(t.nom)}</button></td><td class="pts">${t.pts}</td><td>${t.j}</td><td>${t.g}</td><td>${t.n}</td><td>${t.p}</td><td>${t.bp}</td><td>${t.bc}</td><td>${t.bp-t.bc>0?'+':''}${t.bp-t.bc}</td><td>${[...t.forme].map(f=>`<span class="f ${f}">${f}</span>`).join('')}</td></tr>`).join('');
+ const best=Math.min(...e.rangs),low=Math.max(...e.rangs);
+ const cases=[[nb(moy(e.dom),1),`points par match à domicile (${e.dom[1]} matchs)`],[nb(moy(e.ext),1),`points par match à l'extérieur (${e.ext[1]} matchs)`],[nb(e.bp/e.j,1),'but marqué par match'],[nb(e.bc/e.j,1),'but encaissé par match'],[ord(best),`meilleur rang, le plus bas étant ${ord(low)}`],[e.prevu,'points en fin de saison, en moyenne des simulations']];
+ const adv=[...E].filter(t=>t.adv!==null).sort((a,b)=>b.adv-a.adv).indexOf(e)+1;
+ $('fiche').innerHTML=`<h2>${esc(e.nom)}, ${ord(sel+1)} avec ${pl(e.pts,'point')}</h2><div class="grid">${cases.map(([v,t])=>`<div><div class="big">${v}</div><div class="mute">${t}</div></div>`).join('')}</div>`
+ +(e.adv===null?'':`<p>Il lui reste ${pl(e.recoit,'match')} à domicile et ${e.va} à l'extérieur. Ses futurs adversaires prennent ${nb(e.adv,2)} point par match : c'est le ${ord(adv)} calendrier le plus difficile sur ${E.length}.</p>`);
+ course();
+}
+const choisir=i=>{sel=+i;rendre()};
+$('equipe').addEventListener('change',e=>choisir(e.target.value));
+$('course').addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g)choisir(g.dataset.i)});
+$('table').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){choisir(b.dataset.i);$('table').querySelector(`[data-i="${sel}"]`).focus()}});
+rendre();
+const ro=new ResizeObserver(course);ro.observe($('course').parentElement);
+}
+</script></body></html>

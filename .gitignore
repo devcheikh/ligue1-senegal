@@ -1,0 +1,7 @@
+# Données de matchs : non redistribuées (droits des sources)
+data/matchs.csv
+data/notes.txt
+# Fichiers générés
+rapport*.md
+tableau_de_bord.html
+__pycache__/
