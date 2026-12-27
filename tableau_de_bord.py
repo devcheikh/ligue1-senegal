@@ -6,6 +6,7 @@ La mise en page est dans modele.html. Les lignes de data/notes.txt s'affichent e
 La page ne contient que des statistiques calculées, pas la liste des résultats.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -13,6 +14,7 @@ import analyse
 
 DOSSIER = Path(__file__).parent
 RELEGUES = 2
+COMPTEUR = ""  # code GoatCounter ; vide = aucun compteur
 
 
 def donnees():
@@ -59,6 +61,12 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     contenu = json.dumps(donnees(), ensure_ascii=False).replace("<", "\\u003c")
     page = (DOSSIER / "modele.html").read_text(encoding="utf-8").replace("/*DONNEES*/null", contenu)
+    if COMPTEUR:
+        if not re.fullmatch(r"[a-z0-9-]+", COMPTEUR):
+            raise SystemExit("COMPTEUR : lettres minuscules, chiffres et tirets seulement.")
+        page = page.replace("<!--MENTION-->", "<p>Visites comptées avec GoatCounter, sans cookies.</p>").replace(
+            "<!--COMPTEUR-->", f'<script data-goatcounter="https://{COMPTEUR}.goatcounter.com/count" '
+                               'async src="https://gc.zgo.at/count.js"></script>')
     sortie = DOSSIER / "tableau_de_bord.html"
     sortie.write_text(page, encoding="utf-8")
     print(f"Page créée : {sortie}")
