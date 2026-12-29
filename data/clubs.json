@@ -1,7 +1,7 @@
 {
  "verifie": "29/12/2026",
  "clubs": {
-  "ASC Jaraaf": {"ville": "Médina, Dakar", "lat": 14.685, "lon": -17.449, "stade": "Stade municipal de Yoff", "entraineur": "Souleymane « Sellé » Dieng"},
+  "ASC Jaraaf": {"ville": "Médina, Dakar", "lat": 14.685, "lon": -17.449, "stade": "Stade municipal de Yoff", "entraineur": "Souleymane « Sellé » Dieng"},
   "AS Pikine": {"ville": "Pikine", "lat": 14.75, "lon": -17.4, "stade": "Stade Alassane Djigo", "entraineur": "Massamba Cissé"},
   "Génération Foot": {"ville": "Déni Biram Ndao", "lat": 14.79, "lon": -17.2, "stade": "Stade Déni Birame Ndao", "entraineur": "Pape Boubacar Gadiaga"},
   "Diambars": {"ville": "Saly", "lat": 14.438, "lon": -17.013, "stade": "Annexe du stade Abdoulaye Wade", "entraineur": "Assane Faye"},
