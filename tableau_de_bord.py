@@ -17,6 +17,22 @@ RELEGUES = 2
 COMPTEUR = ""  # code GoatCounter ; vide = aucun compteur
 
 
+def leader(matchs, table, rangs):
+    """Chiffres de la rubrique consacrée au premier du classement."""
+    e, pts = table[0]["equipe"], table[0]["pts"]
+    siens = sorted((m for m in matchs if e in (m["domicile"], m["exterieur"])), key=lambda m: (m["date"], m["journee"]))
+    encaisses = [m["buts_ext"] if m["domicile"] == e else m["buts_dom"] for m in siens]
+    parcours = analyse.forme(matchs, e, len(siens))
+    rang = [rangs[e][j] for j in sorted(rangs[e])]
+    serie = len(rang) - max((i + 1 for i, r in enumerate(rang) if r != 1), default=0)
+    dom = analyse.classement(matchs, "domicile", [s["equipe"] for s in table])
+    dom = next(s for s in dom if s["equipe"] == e)
+    return dict(
+        nom=e, avance=pts - table[1]["pts"], depuis=sorted(rangs[e])[-serie], en_tete=rang.count(1),
+        zero=encaisses.count(0), invaincu=len(parcours) - parcours.rfind("D") - 1, parcours=parcours,
+        dom=[dom["g"], dom["n"], dom["p"]], second=table[1]["equipe"])
+
+
 def donnees():
     tous = analyse.charger(DOSSIER / "data" / "matchs.csv")
     if not tous:
@@ -54,6 +70,7 @@ def donnees():
         nul=sum(m["buts_dom"] == m["buts_ext"] for m in matchs),
         ext=sum(m["buts_dom"] < m["buts_ext"] for m in matchs),
         buts=sum(m["buts_dom"] + m["buts_ext"] for m in matchs), equipes=equipes,
+        leader=leader(matchs, table, rangs),
         notes=[l for l in notes.read_text(encoding="utf-8").splitlines() if l.strip()] if notes.exists() else [])
 
 
