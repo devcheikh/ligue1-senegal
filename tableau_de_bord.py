@@ -17,6 +17,16 @@ RELEGUES = 2
 COMPTEUR = ""  # code GoatCounter ; vide = aucun compteur
 
 
+def fiche(equipe):
+    """Ville, stade et entraîneur du club, lus dans data/clubs.json (None si le club n'y est pas)."""
+    fichier = DOSSIER / "data" / "clubs.json"
+    base = json.loads(fichier.read_text(encoding="utf-8")) if fichier.exists() else {"clubs": {}}
+    if equipe not in base["clubs"]:
+        print(f"Attention : pas de fiche pour {equipe} dans data/clubs.json, la carte ne sera pas affichée.")
+        return None
+    return dict(base["clubs"][equipe], verifie=base["verifie"])
+
+
 def leader(matchs, table, rangs):
     """Chiffres de la rubrique consacrée au premier du classement."""
     e, pts = table[0]["equipe"], table[0]["pts"]
@@ -30,7 +40,7 @@ def leader(matchs, table, rangs):
     return dict(
         nom=e, avance=pts - table[1]["pts"], depuis=sorted(rangs[e])[-serie], en_tete=rang.count(1),
         zero=encaisses.count(0), invaincu=len(parcours) - parcours.rfind("D") - 1, parcours=parcours,
-        dom=[dom["g"], dom["n"], dom["p"]], second=table[1]["equipe"])
+        dom=[dom["g"], dom["n"], dom["p"]], second=table[1]["equipe"], fiche=fiche(e))
 
 
 def donnees():

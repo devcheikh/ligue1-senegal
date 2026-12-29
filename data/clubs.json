@@ -1,0 +1,21 @@
+{
+ "verifie": "29/12/2026",
+ "clubs": {
+  "ASC Jaraaf": {"ville": "Médina, Dakar", "lat": 14.685, "lon": -17.449, "stade": "Stade municipal de Yoff", "entraineur": "Souleymane « Sellé » Dieng"},
+  "AS Pikine": {"ville": "Pikine", "lat": 14.75, "lon": -17.4, "stade": "Stade Alassane Djigo", "entraineur": "Massamba Cissé"},
+  "Génération Foot": {"ville": "Déni Biram Ndao", "lat": 14.79, "lon": -17.2, "stade": "Stade Déni Birame Ndao", "entraineur": "Pape Boubacar Gadiaga"},
+  "Diambars": {"ville": "Saly", "lat": 14.438, "lon": -17.013, "stade": "Annexe du stade Abdoulaye Wade", "entraineur": "Assane Faye"},
+  "US Gorée": {"ville": "Île de Gorée, Dakar", "lat": 14.667, "lon": -17.398, "stade": "Stade Djaguily Bagayokho", "entraineur": "Aly Male"},
+  "AJEL": {"ville": "Rufisque", "lat": 14.717, "lon": -17.267, "stade": "Stade Ngalandou Diouf", "entraineur": "Jacob Bâ"},
+  "Guédiawaye FC": {"ville": "Guédiawaye", "lat": 14.772, "lon": -17.388, "stade": "Stade Amadou Barry", "entraineur": "Tabane Dieng"},
+  "ASC HLM": {"ville": "HLM, Dakar", "lat": 14.7, "lon": -17.446, "stade": "Stade municipal des HLM", "entraineur": "Christian Basse"},
+  "Wally Daan": {"ville": "Thiès", "lat": 14.791, "lon": -16.925, "stade": "Stade Maniang Soumaré", "entraineur": "Lamine Diagne"},
+  "Essamaye FC": {"ville": "Ziguinchor", "lat": 12.561, "lon": -16.283, "stade": "Stade Aline Sitoé Diatta", "entraineur": "Amadou Fall Hann"},
+  "Dakar Sacré-Cœur": {"ville": "Sacré-Cœur, Dakar", "lat": 14.7, "lon": -17.467, "stade": "Stade municipal de Yoff", "entraineur": null},
+  "Teungueth FC": {"ville": "Rufisque", "lat": 14.717, "lon": -17.267, "stade": "Stade Ngalandou Diouf", "entraineur": "Malick Daf"},
+  "US Ouakam": {"ville": "Ouakam, Dakar", "lat": 14.724, "lon": -17.489, "stade": "Stade municipal de Ngor", "entraineur": "Hassane Fall"},
+  "Stade de Mbour": {"ville": "Mbour", "lat": 14.412, "lon": -16.966, "stade": "Stade de Nguékhokh", "entraineur": null},
+  "ASC La Linguère": {"ville": "Saint-Louis", "lat": 16.033, "lon": -16.5, "stade": "Stade Mawade Wade", "entraineur": "Amara Traoré"},
+  "Casa Sports": {"ville": "Ziguinchor", "lat": 12.561, "lon": -16.283, "stade": "Stade Aline Sitoé Diatta", "entraineur": null}
+ }
+}
