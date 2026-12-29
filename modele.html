@@ -38,9 +38,18 @@ td button:focus-visible{outline:3px solid var(--win)}
 .affiche h2{position:relative;line-height:.82;letter-spacing:-.015em}.affiche h2 small{display:block;font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:0;margin-bottom:.12em}.affiche h2 span{display:inline-block;white-space:nowrap;font-size:230px}
 .affiche .haut{position:absolute;top:36px;left:var(--g);font:700 26px "Barlow Condensed","Arial Narrow",sans-serif;margin:0}
 .affiche .phrase{position:relative;font-size:clamp(19px,2.2vw,25px);font-weight:600;line-height:1.3;max-width:24em;margin-top:26px}
-.lieu{background:#0a5a38;color:#fff;padding:44px var(--g);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px 64px;align-items:center}
-.lieu svg{display:block;width:100%;height:auto;max-height:430px;overflow:visible}.lieu .pays{fill:var(--sun)}.lieu .onde{fill:none;stroke:#10241a;stroke-width:5}.lieu .point{fill:#c2332d;stroke:#fff;stroke-width:6}
-.lieu dl{margin:0;display:grid;gap:24px}.lieu dt{font-size:17px}.lieu dd{margin:2px 0 0;font:700 clamp(32px,4vw,50px)/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--sun);text-wrap:balance}.lieu .maj{margin:22px 0 0;font-size:14px}
+.lieu{background:#0a5a38;color:#fff;padding:44px var(--g);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 48px;align-items:center}
+.plan{position:relative;isolation:isolate;height:clamp(340px,40vw,470px);border-radius:10px;overflow:hidden;background:#0a5a38}
+.plan svg.sn{display:block;width:100%;height:100%;overflow:visible}.plan .pays{fill:var(--sun)}.plan .point{fill:#c2332d;stroke:#fff;stroke-width:6}
+.plan .vue{position:absolute;inset:0;z-index:1;font:500 13px Barlow,"Segoe UI",sans-serif}
+.plan.prete svg.sn{position:absolute;z-index:2;left:10px;bottom:10px;width:112px;height:84px;padding:8px;box-sizing:border-box;background:#0a5a38;border-radius:8px;pointer-events:none;box-shadow:0 1px 5px rgb(0 0 0/.4)}.plan.prete .point{r:34px;stroke-width:12}
+.fond{position:absolute;z-index:2;top:10px;right:10px;display:flex;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 5px rgb(0 0 0/.4)}.fond button{border:0;min-height:44px;padding:0 14px;font:600 15px Barlow,"Segoe UI",sans-serif;background:#fff;color:#13211a;cursor:pointer}.fond button[aria-pressed=true]{background:#10241a;color:#fff}
+.plan .leaflet-tooltip{font:600 14px Barlow,"Segoe UI",sans-serif;color:#13211a;border:0;border-radius:6px;padding:5px 10px;white-space:normal;width:max-content;max-width:180px;text-align:center}.plan .epingle{filter:drop-shadow(0 3px 3px rgb(0 0 0/.4))}
+.lieu dl{margin:0;display:grid;gap:18px}.lieu dt{font-size:16px}.lieu dd{margin:1px 0 0;font:700 clamp(28px,2.9vw,38px)/1.02 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--sun);text-wrap:balance}.lieu dd small{display:block;margin-top:5px;font:500 16px/1.3 Barlow,"Segoe UI",sans-serif;color:#fff}.lieu .maj{margin:20px 0 0;font-size:14px}
+.club{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:14px;background:#0a5a38;color:#fff;overflow:auto;--g:clamp(16px,3vw,32px)}.club::backdrop{background:rgb(8 20 14/.72)}
+.club header{position:sticky;top:0;z-index:5;padding:14px var(--g);background:var(--sun);color:#10241a;display:flex;align-items:center;gap:18px}.club header b{font:700 clamp(46px,7vw,72px)/.9 "Barlow Condensed","Arial Narrow",sans-serif;color:#0a5a38}.club header h2{flex:1;margin:0;font-size:clamp(28px,4.4vw,46px);line-height:1}.club header h2 small{display:block;margin-top:4px;font:500 16px Barlow,"Segoe UI",sans-serif}
+.fermer{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#10241a;color:#fff;font:600 16px Barlow,"Segoe UI",sans-serif;cursor:pointer}.club .lieu{padding-block:28px}.voir{margin-top:22px;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#0a5a38;color:#fff;font:600 17px Barlow,"Segoe UI",sans-serif;cursor:pointer}
+body:has(dialog[open]){overflow:hidden}
 .faits{background:#10241a;color:#fff;padding:34px var(--g) 38px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px 32px}
 .faits b{display:block;font:700 clamp(76px,10vw,128px)/.86 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--sun);white-space:nowrap}.faits span{display:block;margin-top:12px;font-size:17px;line-height:1.3;max-width:13em}
 .suite{padding:44px var(--g) 52px;display:block}.suite h3{font-size:clamp(30px,3.4vw,40px)}
@@ -48,7 +57,6 @@ td button:focus-visible{outline:3px solid var(--win)}
 .rythme i{display:block;font:700 24px/38px "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;margin-bottom:5px;transform-origin:bottom}.rythme .v{height:86%;background:#0a5a38}.rythme .n{height:46%;background:#10241a}.rythme .d{height:38px;background:#c2332d}
 @media(max-width:760px){.lieu{grid-template-columns:minmax(0,1fr)}.affiche{min-height:560px}.affiche .un{font-size:520px;right:6px;top:-.2em}.faits{grid-template-columns:1fr 1fr}.rythme{height:200px;gap:4px}}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.rythme i{animation:pousse both linear;animation-timeline:view();animation-range:entry 0% cover 28%}.affiche .un{animation:glisse both linear;animation-timeline:view()}}}
-@media(prefers-reduced-motion:no-preference){.lieu .onde{transform-box:fill-box;transform-origin:center;animation:onde 2.4s ease-out infinite}}@keyframes onde{from{transform:scale(.4);opacity:1}to{transform:scale(1.7);opacity:0}}
 @keyframes pousse{from{transform:scaleY(.15)}}@keyframes glisse{from{transform:translateY(70px)}to{transform:translateY(-70px)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 28px;margin-top:20px}
 .big{font-size:44px}
@@ -73,6 +81,7 @@ footer{border-top:1px solid var(--rule);font-size:15px;color:var(--mute)}footer 
 <p class="mute">10 000 simulations des matchs restants, à partir des seuls scores. Ce sont des estimations : blessures, transferts et pénalités n'y sont pas.</p>
 <div class="two"><div><h3>Chances de titre</h3><div id="t1"></div></div><div><h3>Risque de relégation</h3><div id="t2"></div></div></div></section>
 <section><h2>Domicile ou extérieur ?</h2><p class="mute" id="de"></p><div class="split" id="split"></div></section>
+<dialog class="club" id="club-fiche" aria-labelledby="club-nom"></dialog>
 <footer><h2 id="accroche"></h2><p>Sources des résultats : RSSSF (Karel Stokkermans) et Futbol24.</p><div id="notes"></div><p class="sign">Réalisé par <strong>Cheikh Diop</strong></p><!--MENTION--></footer>
 <script>
 {
@@ -85,7 +94,7 @@ const J=D.journees,last=J[J.length-1],gap=E[0].pts-E[1].pts;
 let sel=0;
 $('titre').textContent=gap?`${E[0].nom} mène avec ${pl(gap,'point')} d'avance`:`${E[0].nom} devance ${E[1].nom} à égalité de points`;
 $('chapo').textContent=`Ligue 1 sénégalaise ${D.saison}, après la ${ord(last)} journée. ${D.matchs} matchs joués au ${D.date}, ${nb(D.buts/D.matchs,2)} buts par match.`;
-$('regle').textContent=`À égalité de points : différence de buts, puis buts marqués. Sous la ligne rouge, les ${D.relegues} places de relégation. Touchez une équipe pour la suivre.`;
+$('regle').textContent=`À égalité de points : différence de buts, puis buts marqués. Sous la ligne rouge, les ${D.relegues} places de relégation. Touchez une équipe pour voir sa carte et sa fiche.`;
 $('equipe').innerHTML=E.map((e,i)=>`<option value="${i}">${esc(e.nom)}</option>`).join('');
 const barres=(cle,cls)=>[...E].sort((a,b)=>b[cle]-a[cle]).filter(e=>e[cle]>=1).map(e=>`<div class="row"><span>${esc(e.nom)}</span><i class="${cls}" style="width:${e[cle]}%"></i><b>${pc(e[cle])}</b></div>`).join('')+'<p class="mute">Les autres équipes sont sous 1 %.</p>';
 $('t1').innerHTML=barres('titre','');$('t2').innerHTML=barres('releg','r');
@@ -93,15 +102,36 @@ const md=(3*D.dom+D.nul)/D.matchs,me=(3*D.ext+D.nul)/D.matchs;
 $('de').textContent=`Une équipe prend en moyenne ${nb(md,2)} point par match chez elle et ${nb(me,2)} en déplacement.`;
 const L=D.leader,[lv,ln,ld]=L.dom;
 const chiffres=[[L.zero,`${L.zero>1?'matchs':'match'} sans encaisser de but, sur ${L.parcours.length}`],[L.invaincu,L.invaincu>1?'matchs de suite sans défaite':'match de suite sans défaite'],[L.en_tete,`${L.en_tete>1?'journées passées':'journée passée'} à la 1re place`],[ld,`${ld>1?'défaites':'défaite'} à domicile, pour ${pl(lv,'victoire')} et ${pl(ln,'nul')}`]];
-const F=L.fiche,PAYS="M524.7 199.1L533.8 215.2L531.8 222.9L529.7 234.1L534.9 242.3L540.9 247.7L545.2 252.6L550.0 259.4L550.8 272.8L549.9 282.5L553.0 286.9L555.6 292.5L555.1 297.1L553.4 301.2L547.6 306.6L546.6 316.7L556.0 328.9L562.1 335.6L562.0 339.4L563.7 343.5L568.1 348.4L570.9 347.3L573.9 343.3L575.2 340.5L583.4 341.8L587.2 343.0L592.4 351.0L594.3 356.3L595.5 363.0L600.9 371.3L605.7 377.2L606.6 380.8L610.9 385.8L608.2 396.8L608.5 402.5L605.7 417.2L605.0 424.2L605.2 426.8L611.6 432.1L611.0 439.6L604.4 438.2L593.1 437.4L570.4 441.3L562.6 439.7L547.7 440.2L537.1 442.3L523.7 447.2L513.2 446.0L507.6 442.2L500.1 442.4L491.7 440.4L482.8 436.7L474.7 434.8L465.9 428.0L461.7 426.8L458.8 428.6L456.4 430.8L453.9 432.2L449.1 431.0L447.3 426.4L448.8 421.9L449.2 418.5L447.0 416.6L441.6 416.0L432.9 416.0L419.0 414.6L415.7 413.8L384.4 412.6L351.9 412.5L324.4 412.4L289.7 412.2L265.2 412.1L242.4 412.0L224.8 421.1L205.8 431.0L180.1 436.2L150.6 434.3L141.2 435.7L131.4 440.0L124.3 443.2L114.1 445.1L101.0 443.6L95.7 444.5L92.4 440.0L88.6 432.7L91.0 427.4L99.0 424.0L111.0 419.5L117.3 421.8L121.0 421.9L121.7 419.1L120.5 417.5L111.5 413.6L106.7 408.5L102.8 411.5L99.5 417.8L96.7 419.7L92.6 421.5L90.2 417.2L89.2 413.0L91.1 409.8L90.1 391.7L91.3 382.0L90.7 373.6L96.4 368.0L101.8 364.6L122.9 364.3L142.5 364.0L161.4 364.2L180.6 364.4L182.6 347.5L188.6 346.2L197.8 344.4L214.8 342.4L233.7 340.4L237.7 337.1L240.9 331.5L242.8 326.5L246.8 324.4L252.1 326.0L259.0 328.7L266.2 332.7L274.5 336.5L280.0 338.9L293.2 344.8L315.8 353.1L334.3 356.4L356.8 350.4L373.0 346.5L375.0 339.2L372.5 332.1L360.4 325.7L344.0 326.4L338.9 328.1L331.3 330.3L326.7 331.1L319.0 329.6L309.1 324.0L302.9 318.4L294.3 315.7L284.1 313.1L267.6 301.5L259.0 299.4L250.9 298.8L235.3 301.1L220.1 307.3L212.1 321.4L196.8 321.2L164.4 320.7L134.7 320.3L110.1 321.3L107.7 311.0L101.9 302.9L92.4 296.0L90.3 289.5L93.5 283.9L102.7 279.3L104.7 275.9L100.0 276.4L92.7 279.4L87.9 279.6L87.4 270.7L79.3 259.2L70.3 239.7L60.1 231.7L51.5 215.9L42.5 209.9L34.3 207.1L27.3 207.7L24.7 214.8L15.9 204.5L27.9 200.8L53.5 187.8L82.9 150.6L109.3 106.6L112.8 96.2L116.0 88.3L118.1 70.3L121.9 59.5L125.4 57.5L129.9 49.3L135.3 34.9L141.4 26.9L148.3 25.3L153.6 26.0L157.4 29.0L168.6 30.8L187.0 31.5L201.3 29.3L211.4 24.3L224.6 21.8L241.0 21.7L249.6 19.6L250.5 15.5L252.6 14.3L256.1 15.9L259.3 15.3L262.3 12.3L265.3 12.1L268.3 14.6L282.0 15.4L306.5 14.4L329.2 22.0L349.9 38.1L360.6 48.9L361.3 54.3L364.7 59.7L370.9 65.2L376.6 66.2L381.8 62.7L385.8 63.1L388.7 67.3L394.7 68.2L401.2 65.6L405.9 66.5L406.8 69.0L407.9 70.3L411.1 70.9L415.4 74.1L421.4 82.7L426.3 94.6L430.1 110.0L435.0 118.3L441.2 119.7L444.8 122.8L445.6 126.5L447.4 129.0L450.3 130.3L455.6 129.5L461.7 134.7L468.3 146.0L469.4 151.0L468.3 153.8L468.7 155.7L473.1 157.6L477.3 161.3L480.7 166.9L488.0 171.8L499.2 176.1L507.3 182.5L512.3 191.1L522.6 198.3L524.7 199.1Z";
+const PAYS="M524.7 199.1L533.8 215.2L531.8 222.9L529.7 234.1L534.9 242.3L540.9 247.7L545.2 252.6L550.0 259.4L550.8 272.8L549.9 282.5L553.0 286.9L555.6 292.5L555.1 297.1L553.4 301.2L547.6 306.6L546.6 316.7L556.0 328.9L562.1 335.6L562.0 339.4L563.7 343.5L568.1 348.4L570.9 347.3L573.9 343.3L575.2 340.5L583.4 341.8L587.2 343.0L592.4 351.0L594.3 356.3L595.5 363.0L600.9 371.3L605.7 377.2L606.6 380.8L610.9 385.8L608.2 396.8L608.5 402.5L605.7 417.2L605.0 424.2L605.2 426.8L611.6 432.1L611.0 439.6L604.4 438.2L593.1 437.4L570.4 441.3L562.6 439.7L547.7 440.2L537.1 442.3L523.7 447.2L513.2 446.0L507.6 442.2L500.1 442.4L491.7 440.4L482.8 436.7L474.7 434.8L465.9 428.0L461.7 426.8L458.8 428.6L456.4 430.8L453.9 432.2L449.1 431.0L447.3 426.4L448.8 421.9L449.2 418.5L447.0 416.6L441.6 416.0L432.9 416.0L419.0 414.6L415.7 413.8L384.4 412.6L351.9 412.5L324.4 412.4L289.7 412.2L265.2 412.1L242.4 412.0L224.8 421.1L205.8 431.0L180.1 436.2L150.6 434.3L141.2 435.7L131.4 440.0L124.3 443.2L114.1 445.1L101.0 443.6L95.7 444.5L92.4 440.0L88.6 432.7L91.0 427.4L99.0 424.0L111.0 419.5L117.3 421.8L121.0 421.9L121.7 419.1L120.5 417.5L111.5 413.6L106.7 408.5L102.8 411.5L99.5 417.8L96.7 419.7L92.6 421.5L90.2 417.2L89.2 413.0L91.1 409.8L90.1 391.7L91.3 382.0L90.7 373.6L96.4 368.0L101.8 364.6L122.9 364.3L142.5 364.0L161.4 364.2L180.6 364.4L182.6 347.5L188.6 346.2L197.8 344.4L214.8 342.4L233.7 340.4L237.7 337.1L240.9 331.5L242.8 326.5L246.8 324.4L252.1 326.0L259.0 328.7L266.2 332.7L274.5 336.5L280.0 338.9L293.2 344.8L315.8 353.1L334.3 356.4L356.8 350.4L373.0 346.5L375.0 339.2L372.5 332.1L360.4 325.7L344.0 326.4L338.9 328.1L331.3 330.3L326.7 331.1L319.0 329.6L309.1 324.0L302.9 318.4L294.3 315.7L284.1 313.1L267.6 301.5L259.0 299.4L250.9 298.8L235.3 301.1L220.1 307.3L212.1 321.4L196.8 321.2L164.4 320.7L134.7 320.3L110.1 321.3L107.7 311.0L101.9 302.9L92.4 296.0L90.3 289.5L93.5 283.9L102.7 279.3L104.7 275.9L100.0 276.4L92.7 279.4L87.9 279.6L87.4 270.7L79.3 259.2L70.3 239.7L60.1 231.7L51.5 215.9L42.5 209.9L34.3 207.1L27.3 207.7L24.7 214.8L15.9 204.5L27.9 200.8L53.5 187.8L82.9 150.6L109.3 106.6L112.8 96.2L116.0 88.3L118.1 70.3L121.9 59.5L125.4 57.5L129.9 49.3L135.3 34.9L141.4 26.9L148.3 25.3L153.6 26.0L157.4 29.0L168.6 30.8L187.0 31.5L201.3 29.3L211.4 24.3L224.6 21.8L241.0 21.7L249.6 19.6L250.5 15.5L252.6 14.3L256.1 15.9L259.3 15.3L262.3 12.3L265.3 12.1L268.3 14.6L282.0 15.4L306.5 14.4L329.2 22.0L349.9 38.1L360.6 48.9L361.3 54.3L364.7 59.7L370.9 65.2L376.6 66.2L381.8 62.7L385.8 63.1L388.7 67.3L394.7 68.2L401.2 65.6L405.9 66.5L406.8 69.0L407.9 70.3L411.1 70.9L415.4 74.1L421.4 82.7L426.3 94.6L430.1 110.0L435.0 118.3L441.2 119.7L444.8 122.8L445.6 126.5L447.4 129.0L450.3 130.3L455.6 129.5L461.7 134.7L468.3 146.0L469.4 151.0L468.3 153.8L468.7 155.7L473.1 157.6L477.3 161.3L480.7 166.9L488.0 171.8L499.2 176.1L507.3 182.5L512.3 191.1L522.6 198.3L524.7 199.1Z";
 const px=lo=>(lo+17.7)*96.81,py=la=>(16.8-la)*100;
-const lieu=F?`<div class="lieu"><svg viewBox="0 0 640 455" role="img" aria-label="Carte du Sénégal : ${esc(F.ville)}"><path class="pays" d="${PAYS}"/><circle class="onde" cx="${px(F.lon)}" cy="${py(F.lat)}" r="34"/><circle class="point" cx="${px(F.lon)}" cy="${py(F.lat)}" r="15"/></svg>
-<div><dl><div><dt>Son fief</dt><dd>${esc(F.ville)}</dd></div><div><dt>Son stade cette saison</dt><dd>${esc(F.stade)}</dd></div><div><dt>Son entraîneur</dt><dd>${F.entraineur?esc(F.entraineur):'À confirmer'}</dd></div></dl><p class="maj">Fiche vérifiée le ${esc(F.verifie)}.</p></div></div>`:'';
+const joueurs=n=>n.length<3?n.map(esc).join(' et '):`${n.length} joueurs à égalité`;
+const bloc=F=>`<div class="lieu"><div class="plan"><svg class="sn" viewBox="0 0 640 455" role="img" aria-label="Carte du Sénégal : ${esc(F.ville)}"><path class="pays" d="${PAYS}"/><circle class="point" cx="${px(F.stade_lon)}" cy="${py(F.stade_lat)}" r="15"/></svg></div>
+<div><dl><div><dt>Son fief</dt><dd>${esc(F.ville)}</dd></div><div><dt>Son stade cette saison</dt><dd>${esc(F.stade)}${F.approx?'<small>Position approximative sur la carte</small>':''}</dd></div><div><dt>Son entraîneur</dt><dd>${esc(F.entraineur||'À confirmer')}</dd></div><div><dt>Son capitaine</dt><dd>${esc(F.capitaine||'À confirmer')}</dd></div><div><dt>${F.cher.length>1?'Ses joueurs les plus chers':'Son joueur le plus cher'}</dt><dd>${joueurs(F.cher)}<small>${F.valeur.toLocaleString('fr-FR')} €${F.cher.length>1?' chacun':''}, soit environ ${Math.round(F.valeur*655.957/1e6)} millions de FCFA</small></dd></div></dl><p class="maj">Fiche vérifiée le ${esc(F.verifie)}. Valeurs estimées par Transfermarkt.</p></div></div>`;
+// Carte réelle : Leaflet n'est chargé que si une carte doit s'afficher. Sans réseau, la carte du pays reste visible.
+let biblio;
+const leaflet=()=>biblio||=new Promise((ok,non)=>{const u='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.',a=(t,o)=>document.head.append(Object.assign(document.createElement(t),{crossOrigin:'anonymous',referrerPolicy:'no-referrer',onerror:()=>{biblio=null;non()}},o));
+ a('link',{rel:'stylesheet',href:u+'css',integrity:'sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==',onload(){a('script',{src:u+'js',integrity:'sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==',onload:()=>ok(window.L)})}})});
+async function carte(boite,F,libre){
+ let G;try{G=await leaflet()}catch{return}
+ if(!boite.isConnected)return;
+ const vue=document.createElement('div');vue.className='vue';boite.append(vue);boite.classList.add('prete');
+ const ici=[F.stade_lat,F.stade_lon],m=G.map(vue,{center:ici,zoom:F.approx?14:16,scrollWheelZoom:!!libre,dragging:!!libre||!G.Browser.mobile});
+ m.attributionControl.setPrefix(false);
+ const fonds={Plan:G.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}),
+  Satellite:G.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'© Esri, Maxar, Earthstar Geographics'})};
+ const choix=document.createElement('div');choix.className='fond';choix.innerHTML=Object.keys(fonds).map(n=>`<button type="button">${n}</button>`).join('');boite.append(choix);
+ const mettre=n=>{for(const f in fonds)f===n?fonds[f].addTo(m):fonds[f].remove();for(const b of choix.children)b.setAttribute('aria-pressed',b.textContent===n)};
+ choix.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')mettre(e.target.textContent)});mettre('Plan');
+ G.marker(ici,{keyboard:false,alt:F.stade,icon:G.divIcon({className:'epingle',iconSize:[38,50],iconAnchor:[19,49],html:'<svg viewBox="0 0 38 50" width="38" height="50"><path d="M19 49C16 38 2 31 2 18.500a17 17 0 0 1 34 0C36 31 22 38 19 49Z" fill="#ea4335" stroke="#b31412" stroke-width="1.500"/><circle cx="19" cy="18.500" r="6.500" fill="#7a0f0c"/></svg>'})}).addTo(m).bindTooltip(esc(F.stade),{permanent:true,direction:'top',offset:[0,-50]});
+ return m;
+}
+const F=E[0].fiche,lieu=F?bloc(F):'';
 const [,sigle,club]=L.nom.match(/^((?:ASC|AS|US|Stade de)\s)?(.+)$/);
 $('leader').innerHTML=`<div class="affiche"><div class="un" aria-hidden="true">1</div><p class="haut">Le leader</p><h2>${sigle?`<small>${esc(sigle.trim())}</small>`:''}<span id="club">${esc(club)}</span></h2><p class="phrase">En tête depuis la ${L.depuis===1?'1re':ord(L.depuis)} journée, ${L.avance?`avec ${pl(L.avance,'point')} d'avance`:'à égalité de points'} sur ${esc(L.second)}.</p></div>${lieu}
 <div class="faits">${chiffres.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
 <div class="suite"><div><h3>Le rythme du leader</h3><div class="rythme">${[...L.parcours].map((f,i)=>`<div><i class="${f.toLowerCase()}">${f}</i>${i+1}</div>`).join('')}</div><p>Match après match : V pour victoire, N pour nul, D pour défaite.</p></div></div>`;
 const ajuste=()=>{const c=$('club'),a=$('leader').firstElementChild,st=getComputedStyle(a),w=a.clientWidth-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight),max=innerWidth>760?w*.72:w;c.style.fontSize='100px';c.style.fontSize=Math.min(330,100*max/c.offsetWidth)+'px'};
+if(F){const b=$('leader').querySelector('.plan');new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)){o.disconnect();carte(b,F)}},{rootMargin:'400px'}).observe(b)}
 ajuste();document.fonts?.ready.then(ajuste);addEventListener('resize',ajuste);
 $('split').innerHTML=[['V',D.dom,'victoires à domicile'],['N',D.nul,'matchs nuls'],['D',D.ext,"victoires à l'extérieur"]].map(([c,n,t])=>`<div class="${c}" style="flex:${n}"><span class="big">${n}</span>${t}</div>`).join('');
 $('accroche').textContent=`${D.matchs} matchs décortiqués, 10 000 fins de saison simulées. Et vous, qui voyez-vous champion ?`;
@@ -126,13 +156,25 @@ function rendre(){
  const cases=[[nb(moy(e.dom),1),`points par match à domicile (${e.dom[1]} matchs)`],[nb(moy(e.ext),1),`points par match à l'extérieur (${e.ext[1]} matchs)`],[nb(e.bp/e.j,1),'but marqué par match'],[nb(e.bc/e.j,1),'but encaissé par match'],[ord(best),`meilleur rang, le plus bas étant ${ord(low)}`],[e.prevu,'points en fin de saison, en moyenne des simulations']];
  const adv=[...E].filter(t=>t.adv!==null).sort((a,b)=>b.adv-a.adv).indexOf(e)+1;
  $('fiche').innerHTML=`<h2>${esc(e.nom)}, ${ord(sel+1)} avec ${pl(e.pts,'point')}</h2><div class="grid">${cases.map(([v,t])=>`<div><div class="big">${v}</div><div class="mute">${t}</div></div>`).join('')}</div>`
- +(e.adv===null?'':`<p>Il lui reste ${pl(e.recoit,'match')} à domicile et ${e.va} à l'extérieur. Ses futurs adversaires prennent ${nb(e.adv,2)} point par match : c'est le ${ord(adv)} calendrier le plus difficile sur ${E.length}.</p>`);
+ +(e.adv===null?'':`<p>Il lui reste ${pl(e.recoit,'match')} à domicile et ${e.va} à l'extérieur. Ses futurs adversaires prennent ${nb(e.adv,2)} point par match : c'est le ${ord(adv)} calendrier le plus difficile sur ${E.length}.</p>`)
+ +(e.fiche?'<button type="button" class="voir">Voir la carte et la fiche du club</button>':'');
  course();
 }
 const choisir=i=>{sel=+i;rendre()};
+let vueClub;
+const dlg=$('club-fiche');
+function ouvrir(){
+ const e=E[sel],F=e.fiche;if(!F)return;
+ dlg.innerHTML=`<header><b>${sel+1}</b><h2 id="club-nom">${esc(e.nom)}<small>${ord(sel+1)} avec ${pl(e.pts,'point')}</small></h2><button type="button" class="fermer">Fermer</button></header>${bloc(F)}`;
+ dlg.showModal();dlg.scrollTop=0;
+ carte(dlg.querySelector('.plan'),F,true).then(m=>{vueClub=m});
+}
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.fermer'))dlg.close()});
+dlg.addEventListener('close',()=>{if(dlg.open)return;vueClub?.remove();vueClub=null;dlg.innerHTML=''});
+$('fiche').addEventListener('click',e=>{if(e.target.closest('.voir'))ouvrir()});
 $('equipe').addEventListener('change',e=>choisir(e.target.value));
-$('course').addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g)choisir(g.dataset.i)});
-$('table').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){choisir(b.dataset.i);$('table').querySelector(`[data-i="${sel}"]`).focus()}});
+$('course').addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g){choisir(g.dataset.i);ouvrir()}});
+$('table').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){choisir(b.dataset.i);$('table').querySelector(`[data-i="${sel}"]`).focus();ouvrir()}});
 rendre();
 const ro=new ResizeObserver(course);ro.observe($('course').parentElement);
 }
